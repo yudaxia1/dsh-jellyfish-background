@@ -28,7 +28,11 @@
 
 偏好保存在浏览器的 `localStorage`，同源标签页之间同步。升级时检测到旧设置会选中 1.0，没保存过设置时默认 2.0。重置保留开关和形态。关闭背景会恢复 DSH 外观。
 
-灵感来自[小红书的 ASCII 水母动效分享](https://www.xiaohongshu.com/discovery/item/6ad97ec4000000002c0263ef)。本插件使用 Canvas 独立绘制。
+### 新对话里的像素鲸鱼从哪里来？
+
+在 DSH `0.2.2-rc.5` 和 `0.3.0-rc.1` 中，单击新对话首页空白处会触发[官方像素鲸鱼动画](https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.3.0-rc.1/packages/client/ui-brand-official/src/client/home-whale/PixelWhale.tsx#L51-L56)。它由 DSH 单独绘制。想录制纯水母画面时，打开新对话后让页面静置即可。
+
+水母动效的灵感来自[小红书的 ASCII 水母动效分享](https://www.xiaohongshu.com/discovery/item/6ad97ec4000000002c0263ef)。本插件使用 Canvas 独立绘制。
 
 ## English
 
@@ -37,3 +41,5 @@
 Start with **Quiet ocean**, **Dream aquarium** or **Minimal stars**, then fine-tune the six controls listed above. Zero count leaves the stars. Zero speed freezes the scene. A higher panel transparency reveals more of the background.
 
 The animation runs locally, pauses in hidden tabs and respects reduced motion. Saved legacy preferences open in Classic. A browser without saved settings starts in Luminous. Resetting controls keeps the current model and toggle. Disabling the background restores your DSH appearance.
+
+In DSH `0.2.2-rc.5` and `0.3.0-rc.1`, clicking blank space on the new conversation page plays the [built-in pixel whale animation](https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.3.0-rc.1/packages/client/ui-brand-official/src/client/home-whale/PixelWhale.tsx#L51-L56). Leave the page idle to record just the jellyfish.

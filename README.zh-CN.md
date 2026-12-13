@@ -30,7 +30,7 @@ dsh plugin --profile web add https://raw.githubusercontent.com/yudaxia1/dsh-jell
 https://raw.githubusercontent.com/yudaxia1/dsh-jellyfish-background/main/index.json
 ```
 
-这是本项目维护的第三方索引。使用命令行安装的用户无需添加。
+这是本项目维护的第三方索引。通过索引安装时，pnpm 可能会下载包含演示动图的完整 GitHub 归档。如果下载超时，请使用上方的[快速安装](#快速安装)命令，它只下载约 15 KB 的插件包。
 
 </details>
 

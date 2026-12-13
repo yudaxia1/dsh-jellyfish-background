@@ -30,7 +30,7 @@ dsh plugin --profile web add https://raw.githubusercontent.com/yudaxia1/dsh-jell
 https://raw.githubusercontent.com/yudaxia1/dsh-jellyfish-background/main/index.json
 ```
 
-这是本项目维护的第三方索引。使用命令行安装的用户无需添加。
+这是本项目维护的第三方索引。通过索引安装时，pnpm 可能会下载包含演示动图的完整 GitHub 归档。如果下载超时，请使用上方的[快速安装](#快速安装)命令，它只下载约 15 KB 的插件包。
 
 </details>
 
@@ -86,6 +86,8 @@ For a graphical install, enable **Plugins → Experimental plugins → Custom pl
 ```text
 https://raw.githubusercontent.com/yudaxia1/dsh-jellyfish-background/main/index.json
 ```
+
+When installing from the index, pnpm may download the full GitHub archive including preview GIFs. If that times out, use the [quick install](#quick-install) command above to download just the 15 KB plugin package.
 
 Desktop is untested. Launch once to initialize its profile, quit, then use the bundled `dsh` with `--profile desktop` in the install command. Reopen the app.
 
