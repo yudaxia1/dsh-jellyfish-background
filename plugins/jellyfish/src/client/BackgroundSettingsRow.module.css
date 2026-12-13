@@ -1,0 +1,302 @@
+.row {
+  display: grid;
+  gap: 16px;
+  padding: 18px 0;
+  border-bottom: 0.5px solid var(--dsw-alias-border-l2);
+  color: var(--dsw-alias-label-primary);
+  min-width: 0;
+}
+
+.header, .footer, .controlHeading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.copy {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.title {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+}
+
+.description, .savedHint {
+  color: var(--dsw-alias-label-secondary);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.toggle {
+  position: relative;
+  width: 38px;
+  height: 22px;
+  flex-shrink: 0;
+}
+
+.toggle input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+  z-index: 1;
+}
+
+.switchTrack {
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+  background: var(--dsw-alias-border-l4);
+  transition: background 160ms ease;
+}
+
+.switchTrack::after {
+  content: '';
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  left: 3px;
+  top: 3px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.18);
+  transition: transform 160ms ease;
+}
+
+.toggle input:checked + .switchTrack {
+  background: var(--dsw-alias-brand-primary);
+}
+
+.toggle input:checked + .switchTrack::after {
+  transform: translateX(16px);
+}
+
+.toggle input:focus-visible + .switchTrack {
+  outline: 2px solid var(--dsw-alias-brand-primary);
+  outline-offset: 3px;
+}
+
+.modelSelector {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 3px;
+  padding: 3px;
+  border: 1px solid var(--dsw-alias-border-l2);
+  border-radius: 10px;
+  background: var(--dsw-alias-bg-layer-1);
+}
+
+.modelOption {
+  appearance: none;
+  min-width: 0;
+  padding: 7px 5px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--dsw-alias-label-secondary);
+  font-family: inherit;
+  font-size: 12px;
+  line-height: 18px;
+  cursor: pointer;
+}
+
+.modelOption[aria-pressed='true'] {
+  border-color: var(--dsw-alias-border-l2);
+  background: var(--dsw-alias-bg-layer-2);
+  color: var(--dsw-alias-label-primary);
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.08);
+}
+
+.modelOption:hover {
+  color: var(--dsw-alias-label-primary);
+}
+
+.modelHint {
+  color: var(--dsw-alias-label-tertiary);
+  font-size: 10px;
+}
+
+.presets {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.preset {
+  appearance: none;
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  padding: 7px;
+  text-align: left;
+  border: 1px solid var(--dsw-alias-border-l2);
+  border-radius: 11px;
+  background: var(--dsw-alias-bg-layer-1);
+  color: inherit;
+  font-family: inherit;
+  cursor: pointer;
+  transition: border-color 160ms ease, background 160ms ease;
+}
+
+.preset:hover, .preset[aria-pressed='true'] {
+  border-color: var(--dsw-alias-brand-primary);
+}
+
+.preset[aria-pressed='true'] {
+  background: var(--dsw-alias-interactive-bg-hover);
+}
+
+.preset:focus-visible, .reset:focus-visible, .modelOption:focus-visible {
+  outline: 2px solid var(--dsw-alias-brand-primary);
+  outline-offset: 2px;
+}
+
+.presetArt {
+  position: relative;
+  display: block;
+  height: 46px;
+  overflow: hidden;
+  border-radius: 6px;
+  margin-bottom: 3px;
+  background:
+    radial-gradient(circle at 18% 25%, #a4d9ff 0 0.6px, transparent 1px),
+    radial-gradient(circle at 78% 42%, #b9dbff 0 0.7px, transparent 1px),
+    radial-gradient(circle at 54% 76%, #96bcec 0 0.7px, transparent 1px),
+    linear-gradient(160deg, #020915, #0e2a48);
+}
+
+.jellyBell, .jellySmall {
+  position: absolute;
+  top: 8px;
+  left: 30%;
+  width: 20px;
+  height: 15px;
+  border-radius: 60% 60% 35% 35%;
+  background: linear-gradient(180deg, rgb(149 200 255 / 0.6), rgb(107 176 238 / 0.25) 75%, rgb(247 211 150 / 0.7));
+  box-shadow: 0 0 13px rgb(100 175 255 / 0.35);
+}
+
+.jellyBell::after, .jellySmall::after {
+  content: '';
+  position: absolute;
+  top: 14px;
+  left: 3px;
+  width: 12px;
+  height: 14px;
+  border-left: 1px dotted rgb(167 216 255 / 0.75);
+  border-right: 1px dotted rgb(243 176 220 / 0.55);
+  transform: skewX(-8deg);
+}
+
+.jellySmall {
+  left: 68%;
+  top: 20px;
+  transform: scale(0.55);
+  opacity: 0.65;
+}
+
+.preset[data-preset='dream'] .presetArt {
+  background: radial-gradient(ellipse at 40% 50%, #26305b, #0a1737 80%);
+}
+
+.preset[data-preset='dream'] .jellyBell {
+  left: 40%;
+  transform: scale(1.2);
+  box-shadow: 0 0 18px rgb(157 158 255 / 0.6);
+}
+
+.preset[data-preset='minimal'] .jellyBell,
+.preset[data-preset='minimal'] .jellySmall {
+  display: none;
+}
+
+.presetTitle {
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 17px;
+  overflow-wrap: anywhere;
+}
+
+.presetHint {
+  color: var(--dsw-alias-label-secondary);
+  font-size: 10px;
+  line-height: 15px;
+}
+
+.controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+  gap: 16px 22px;
+}
+
+.control {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.controlHeading output {
+  color: var(--dsw-alias-label-secondary);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.control input {
+  width: 100%;
+  min-width: 0;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--dsw-alias-brand-primary);
+  cursor: pointer;
+}
+
+.hint {
+  color: var(--dsw-alias-label-tertiary);
+  font-size: 10px;
+  line-height: 14px;
+}
+
+.footer {
+  align-items: flex-start;
+  padding-top: 2px;
+}
+
+.savedHint {
+  font-size: 10px;
+  line-height: 16px;
+}
+
+.reset {
+  appearance: none;
+  flex-shrink: 0;
+  padding: 2px 0;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  color: var(--dsw-alias-label-secondary);
+  font: inherit;
+  font-size: 11px;
+  line-height: 16px;
+  cursor: pointer;
+}
+
+.reset:hover {
+  color: var(--dsw-alias-brand-primary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .switchTrack, .switchTrack::after, .preset {
+    transition: none;
+  }
+}

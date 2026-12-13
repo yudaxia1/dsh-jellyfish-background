@@ -1,61 +1,63 @@
-# DSH 深海字符水母背景
+# DSH 像素主题 · 深海字符水母
 
-[English](README.md#english)
+[快速安装](#快速安装) · [水母设置](#水母设置) · [开发指南](CONTRIBUTING.md) · [English](README.md#english)
 
-![DSH 实际运行中的水母背景动图](assets/demo.gif)
+让字符水母在整个 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) 窗口里游动。侧边栏、对话和输入框依然可以照常使用。下图是 **水母 2.0 · 流光** 搭配 **梦幻水族馆** 的实录。
 
-实际界面：[全窗口截图](assets/screenshot.png) · [设置开关与强度滑块](assets/settings.jpg)
+![DSH 新对话中的流光水母 / Luminous jellyfish in a new DSH conversation](plugins/jellyfish/assets/demo.gif)
 
-适用于 DSH `0.2.1-rc.2` 和 `0.2.1-rc.3` Web 界面的动态主题插件。它在整个应用窗口后方绘制字符方格水母、暗蓝网格和漂浮星点，并把面板切换为深色半透明外观。DSH 原有的侧边栏、聊天、设置和输入功能继续使用。
+[1.0 经典动图](plugins/jellyfish/assets/classic.gif) · [2.0 高清截图](plugins/jellyfish/assets/screenshot.jpg) · [设置界面](plugins/jellyfish/assets/settings.jpg)
 
-动画由 Canvas 实时绘制，不依赖远程图片或视频；背景不拦截鼠标与键盘，页面隐藏时暂停，并响应系统“减少动态效果”设置。
+## 快速安装
 
-## 使用
-
-首次安装后背景默认开启。打开 **设置 → 通用设置 → 深海字符水母**，可以关闭背景、调整动效强度和水母数量。水母数量可选 **0–12 只，默认 6 只**；设为 0 时仅保留星点背景。调整立即生效，刷新后保留；旧版本设置自动沿用 6 只。关闭时恢复此前选择的主题。启用期间若选择 DSH 的其他外观，该选择会在关闭本插件后生效。
-
-页面隐藏时暂停并保留动画进度；恢复页面或调整动效强度时延续当前位置。系统开启“减少动态效果”或动效强度设为 0 时显示静态画面。设置保存在当前浏览器的 `localStorage`，同一来源的多个标签页会同步。
-
-## 在线安装（Web）
-
-适用于 DSH `0.2.1-rc.2` 和 `0.2.1-rc.3`。macOS、Linux、Windows 都可以在任意目录运行以下命令，**无需手动下载安装包或克隆仓库**：
+在 macOS、Linux 或 Windows 的任意目录运行这一行即可安装或升级 Web 插件，无需克隆仓库。
 
 ```sh
-dsh --version
-dsh plugin --profile web add https://raw.githubusercontent.com/yudaxia1/dsh-jellyfish-background/main/dist/dsh-background-style-plugin-0.1.6.tgz
+dsh plugin --profile web add https://raw.githubusercontent.com/yudaxia1/dsh-jellyfish-background/main/dist/dsh-background-style-plugin-0.2.0.tgz
 ```
 
-第一行应输出 `0.2.1-rc.2` 或 `0.2.1-rc.3`。安装完成后，**先停止旧的 Web 进程**，再运行：
+**先停止原来的 Web 进程，再运行 `dsh web`。** 安装与启动请使用同一个 `dsh` 可执行文件和同一个 `DSH_HOME`。
 
-```sh
-dsh web
+- 插件包 `0.2.0` 支持 DSH `0.2.1-rc.2`、`0.2.1-rc.3`、`0.2.2-rc.5`、`0.3.0-rc.1`。可用 `dsh --version` 核对。
+- 如果提示找不到 pnpm，请先确认 `pnpm --version` 可用。通过 npm 安装 DSH 的用户可用 `npm install -g pnpm` 补装。
+
+<details>
+<summary>也可以从 DSH 的「发现」页安装</summary>
+
+在 **插件 → 实验性插件** 启用 **自定义插件索引**。打开 **发现 → 添加索引源**，粘贴下面的地址，找到「深海字符水母」并安装。DSH 所在机器需要能运行 Git 并访问 GitHub。
+
+```text
+https://raw.githubusercontent.com/yudaxia1/dsh-jellyfish-background/main/index.json
 ```
 
-安装和启动要使用**同一个 `dsh` 可执行文件及同一个 `DSH_HOME`**。如果机器上有多个 DSH 版本，把上述每处 `dsh` 换成受支持版本的完整路径。启动后在 **设置 → 通用设置 → 深海字符水母** 调整开关、强度和数量。
+这是本项目维护的第三方索引。使用命令行安装的用户无需添加。
 
-Desktop：首次打开并初始化 profile 后完全退出应用，使用安装版附带的 `dsh` 命令把上述安装命令中的 `--profile web` 改为 `--profile desktop`，然后重新打开应用。
+</details>
 
-## 从源码构建
+<details>
+<summary>Desktop 与卸载说明</summary>
 
-此源码使用 DSH `0.2.1-rc.3` 的 Client 打包工具。将本仓库的插件源码和配置文件复制到该版本源码的 `packages/client/dsh-background-style-plugin`，在 DSH 仓库根目录安装依赖并依次执行：
+本次验证覆盖 Web。若使用 Desktop，先启动一次以初始化配置，再完全退出。用应用附带的 `dsh` 运行安装命令，把 `--profile web` 换为 `--profile desktop`，然后重新打开应用。Desktop 尚未实测。
 
-```powershell
-node --max-old-space-size=4096 .\node_modules\typescript\bin\tsc -b tsconfig.host.json
-pnpm exec tsdown --config-loader native --env.DSH_BUILD_FACE host
-pnpm exec tsc -b packages/client/dsh-background-style-plugin/tsconfig.json
-pnpm exec tsdown --config-loader native --config packages/client/dsh-background-style-plugin/tsdown.config.ts --env.DSH_BUILD_FACE client
-cd packages/client/dsh-background-style-plugin
-pnpm pack
-```
+暂时关闭背景可以直接使用设置开关。如需卸载 Web 插件，运行 `dsh plugin --profile web remove dsh-background-style-plugin` 后重启 Web。
 
-构建产物是 Host 入口 `lib/index.js` 和浏览器入口 `lib/client.js`。插件通过 `dsh.bundle` 把自己加入 profile，通过 `dsh.client` 加入浏览器插件表；主题使用 `ctx.theme.register`，设置项使用 `settings.general.item` 插槽。不修改 DSH 源码。
+</details>
 
-## 限制
+## 水母设置
 
-此包的 `engines.dsh` 列出已验证的 `0.2.1-rc.2` 和 `0.2.1-rc.3`。其他 DSH 版本需要重新核对插件 API、主题 token 和全窗口背景层级，再调整兼容范围。
+打开 **设置 → 通用设置 → 深海字符水母**。同一个插件内可随时切换两种形态，无需重复安装。
 
-视觉参考：小红书《ASCII风格的水母动效制作（提示词分享》，笔记 ID `6ad97ec4000000002c0263ef`。
+| 水母形态 | 画面特点 | 预览 |
+| --- | --- | --- |
+| **1.0 · 经典** | 保留原版字符方格、伞体和触手的画法 | [查看经典版](plugins/jellyfish/assets/screenshot.png) |
+| **2.0 · 流光** | 弧形金色光带随伞体明暗起伏，细长触手向后飘动 | [查看流光版](plugins/jellyfish/assets/screenshot.jpg) |
 
-## 效果预览
+新安装默认使用 2.0。当前浏览器保留了旧版设置时，升级会沿用 1.0，保留开关和数量，并把原来的动效强度换算成游速与亮度。没有保存过设置的老用户也会看到 2.0，可手动切回经典。
 
-仓库中的动图和截图均来自 DSH `0.2.1-rc.3` 的实际运行页面，不是模拟界面。
+- **静谧深海**有 4 只慢游的水母，**梦幻水族馆**有 9 只更亮的水母，**极简星空**只保留星点。切换预设会开启背景，保留选中的形态。
+- 水母数量可调至 **0–12 只**，默认 6 只。还可以分别调节游速、亮度、大小、星点密度和面板透明度。点「重置参数」会保留形态和开关。
+- 设游速为 0 或开启系统「减少动态效果」可显示静态画面。切到后台时动画暂停，关闭背景会恢复原先选择的 DSH 外观。
+
+动画由本地 Canvas 实时绘制，无需下载图像或视频。偏好保存在当前浏览器，自动同步到同源标签页。
+
+[插件说明与参数](plugins/jellyfish/README.md) · [添加其他像素主题](CONTRIBUTING.md) · [MIT 许可证](LICENSE)

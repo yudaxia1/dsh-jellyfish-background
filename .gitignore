@@ -1,4 +1,6 @@
 node_modules/
 lib/
+!dist/*/lib/
+!dist/*/lib/*.js
 *.log
 .DS_Store

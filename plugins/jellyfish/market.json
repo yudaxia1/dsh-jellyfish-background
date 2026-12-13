@@ -1,0 +1,17 @@
+{
+  "title": {
+    "zh": "深海字符水母",
+    "en": "Deep-sea ASCII jellyfish"
+  },
+  "description": {
+    "zh": "让字符水母游过整个 DSH 窗口。可切换 1.0 经典与 2.0 流光两种风格，选择静谧深海、梦幻水族馆或极简星空三种预设，也能单独调整水母数量、大小、亮度、游速、星点密度和面板透明度。",
+    "en": "ASCII jellyfish drift across your DSH window. Switch between Classic 1.0 and Luminous 2.0, then try Quiet ocean, Dream aquarium or Minimal stars. Adjust count, size, brightness, speed, star density and panel transparency individually."
+  },
+  "author": "yudaxia1",
+  "category": { "theme": { "zh": "主题", "en": "Themes" } },
+  "labels": {
+    "background": { "zh": "动态背景", "en": "Animated background" },
+    "ascii": { "zh": "字符艺术", "en": "ASCII art" }
+  },
+  "keywords": ["水母", "深海", "像素", "jellyfish", "pixel art", "dark mode"]
+}

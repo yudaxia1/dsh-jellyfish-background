@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96">
+  <defs>
+    <radialGradient id="sea" cx=".45" cy=".7" r=".8"><stop stop-color="#123560"/><stop offset="1" stop-color="#02091d"/></radialGradient>
+    <linearGradient id="bell" x2="0" y2="1"><stop stop-color="#d1f4ff"/><stop offset="1" stop-color="#788cfa"/></linearGradient>
+    <pattern id="pixels" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="5" height="5" fill="#fff" rx="1"/></pattern>
+    <mask id="grid"><path fill="url(#pixels)" d="M0 0h96v96H0z"/></mask>
+  </defs>
+  <rect width="96" height="96" rx="22" fill="url(#sea)"/>
+  <path fill="url(#bell)" mask="url(#grid)" d="M18 47C18 28 28 12 47 12s30 15 30 35c-10 6-20 6-30 6s-20 0-29-6"/>
+  <path d="M29 45q18-5 36 0" stroke="#ffdf9b" stroke-width="4" stroke-dasharray="5 1" fill="none"/>
+  <g fill="none" stroke-linecap="round" stroke-width="2.3" stroke-dasharray="1 4">
+    <path stroke="#95d9ff" d="M24 53c-7 9 5 12-3 20m16-20c-11 11 8 16-2 30m23-30c-6 9 11 15 2 26m9-26c-6 10 8 11 5 18"/>
+    <path stroke="#d6b4ff" d="M47 54c-10 11 12 19 2 31"/>
+  </g>
+  <path stroke="#d1eeff" stroke-width="1.5" d="M16 21h7m-3.5-3.5v7M69 16h5m-2.5-2.5v5M78 61h5m-2.5-2.5v5"/>
+</svg>
