@@ -1,0 +1,81 @@
+{
+  "format": 1,
+  "title": {
+    "zh": "DSH 像素主题",
+    "en": "DSH Pixel Themes"
+  },
+  "metadata": {
+    "categories": {
+      "theme": {
+        "title": {
+          "zh": "主题",
+          "en": "Themes"
+        }
+      }
+    },
+    "labels": {
+      "background": {
+        "title": {
+          "zh": "动态背景",
+          "en": "Animated background"
+        }
+      },
+      "ascii": {
+        "title": {
+          "zh": "字符艺术",
+          "en": "ASCII art"
+        }
+      }
+    }
+  },
+  "plugins": [
+    {
+      "name": "dsh-background-style-plugin",
+      "title": {
+        "zh": "深海字符水母",
+        "en": "Deep-sea ASCII jellyfish"
+      },
+      "description": {
+        "zh": "让字符水母游过整个 DSH 窗口。可切换 1.0 经典与 2.0 流光两种风格，选择静谧深海、梦幻水族馆或极简星空三种预设，也能单独调整水母数量、大小、亮度、游速、星点密度和面板透明度。",
+        "en": "ASCII jellyfish drift across your DSH window. Switch between Classic 1.0 and Luminous 2.0, then try Quiet ocean, Dream aquarium or Minimal stars. Adjust count, size, brightness, speed, star density and panel transparency individually."
+      },
+      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5NiA5NiI+CiAgPGRlZnM+CiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9InNlYSIgY3g9Ii40NSIgY3k9Ii43IiByPSIuOCI+PHN0b3Agc3RvcC1jb2xvcj0iIzEyMzU2MCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzAyMDkxZCIvPjwvcmFkaWFsR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImJlbGwiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iI2QxZjRmZiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzc4OGNmYSIvPjwvbGluZWFyR3JhZGllbnQ+CiAgICA8cGF0dGVybiBpZD0icGl4ZWxzIiB3aWR0aD0iNiIgaGVpZ2h0PSI2IiBwYXR0ZXJuVW5pdHM9InVzZXJTcGFjZU9uVXNlIj48cmVjdCB3aWR0aD0iNSIgaGVpZ2h0PSI1IiBmaWxsPSIjZmZmIiByeD0iMSIvPjwvcGF0dGVybj4KICAgIDxtYXNrIGlkPSJncmlkIj48cGF0aCBmaWxsPSJ1cmwoI3BpeGVscykiIGQ9Ik0wIDBoOTZ2OTZIMHoiLz48L21hc2s+CiAgPC9kZWZzPgogIDxyZWN0IHdpZHRoPSI5NiIgaGVpZ2h0PSI5NiIgcng9IjIyIiBmaWxsPSJ1cmwoI3NlYSkiLz4KICA8cGF0aCBmaWxsPSJ1cmwoI2JlbGwpIiBtYXNrPSJ1cmwoI2dyaWQpIiBkPSJNMTggNDdDMTggMjggMjggMTIgNDcgMTJzMzAgMTUgMzAgMzVjLTEwIDYtMjAgNi0zMCA2cy0yMCAwLTI5LTYiLz4KICA8cGF0aCBkPSJNMjkgNDVxMTgtNSAzNiAwIiBzdHJva2U9IiNmZmRmOWIiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWRhc2hhcnJheT0iNSAxIiBmaWxsPSJub25lIi8+CiAgPGcgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjIuMyIgc3Ryb2tlLWRhc2hhcnJheT0iMSA0Ij4KICAgIDxwYXRoIHN0cm9rZT0iIzk1ZDlmZiIgZD0iTTI0IDUzYy03IDkgNSAxMi0zIDIwbTE2LTIwYy0xMSAxMSA4IDE2LTIgMzBtMjMtMzBjLTYgOSAxMSAxNSAyIDI2bTktMjZjLTYgMTAgOCAxMSA1IDE4Ii8+CiAgICA8cGF0aCBzdHJva2U9IiNkNmI0ZmYiIGQ9Ik00NyA1NGMtMTAgMTEgMTIgMTkgMiAzMSIvPgogIDwvZz4KICA8cGF0aCBzdHJva2U9IiNkMWVlZmYiIHN0cm9rZS13aWR0aD0iMS41IiBkPSJNMTYgMjFoN20tMy41LTMuNXY3TTY5IDE2aDVtLTIuNS0yLjV2NU03OCA2MWg1bS0yLjUtMi41djUiLz4KPC9zdmc+Cg==",
+      "author": "yudaxia1",
+      "homepage": "https://github.com/yudaxia1/dsh-jellyfish-background/tree/main/plugins/jellyfish#readme",
+      "repository": {
+        "url": "https://github.com/yudaxia1/dsh-jellyfish-background",
+        "directory": "plugins/jellyfish"
+      },
+      "metadata": {
+        "category": "theme",
+        "labels": [
+          "background",
+          "ascii"
+        ],
+        "keywords": [
+          "水母",
+          "深海",
+          "像素",
+          "jellyfish",
+          "pixel art",
+          "dark mode"
+        ]
+      },
+      "versions": [
+        {
+          "version": "0.2.0",
+          "publishTimestamp": 1797173487,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/yudaxia1/dsh-jellyfish-background",
+            "commit": "61808324435621f2c617d46fcef228cd71e1b4e0",
+            "path": "dist/jellyfish"
+          },
+          "engines": {
+            "dsh": "0.2.1-rc.2 || 0.2.1-rc.3 || 0.2.2-rc.5 || 0.3.0-rc.1"
+          }
+        }
+      ]
+    }
+  ]
+}
